@@ -1,0 +1,188 @@
+<UserControl x:Class="AIUsageWidget.Controls.RingGaugeCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             SnapsToDevicePixels="True"
+             UseLayoutRounding="True">
+    <Border x:Name="CardBorder"
+            Background="#CC1A202E"
+            BorderBrush="#22FFFFFF"
+            BorderThickness="1"
+            CornerRadius="16"
+            Padding="12,11,12,10"
+            Margin="5,0">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Concentric Watch Rings -->
+            <Grid Grid.Row="0" Width="118" Height="118" HorizontalAlignment="Center" Margin="0,2,0,4">
+                <Canvas Width="118" Height="118">
+                    <!-- Outer Track (Weekly) -->
+                    <Ellipse Width="100" Height="100"
+                             Canvas.Left="9" Canvas.Top="9"
+                             Stroke="#1FFFFFFF" StrokeThickness="9.5" Fill="Transparent"/>
+                    <!-- Outer Progress Arc (Weekly) -->
+                    <Path x:Name="OuterArc"
+                          Stroke="#4E9AF1"
+                          StrokeThickness="9.5"
+                          StrokeStartLineCap="Round"
+                          StrokeEndLineCap="Round"
+                          Fill="Transparent"/>
+
+                    <!-- Inner Track (5-Hour) -->
+                    <Ellipse Width="74" Height="74"
+                             Canvas.Left="22" Canvas.Top="22"
+                             Stroke="#1AFFFFFF" StrokeThickness="8.5" Fill="Transparent"/>
+                    <!-- Inner Progress Arc (5-Hour) -->
+                    <Path x:Name="InnerArc"
+                          Stroke="#7DD3FC"
+                          StrokeThickness="8.5"
+                          StrokeStartLineCap="Round"
+                          StrokeEndLineCap="Round"
+                          Fill="Transparent"/>
+                </Canvas>
+
+                <!-- Center Headline % (Higher of Weekly vs 5h) -->
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock x:Name="CenterPercentText"
+                               Text="--"
+                               Foreground="#F8FAFC"
+                               FontFamily="Segoe UI Variable Display, Segoe UI, Malgun Gothic"
+                               FontSize="20"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"
+                               TextAlignment="Center"/>
+                    <TextBlock x:Name="CenterSubLabel"
+                               Text="대기"
+                               Foreground="#94A3B8"
+                               FontFamily="Malgun Gothic, Segoe UI"
+                               FontSize="9.5"
+                               FontWeight="SemiBold"
+                               HorizontalAlignment="Center"
+                               Margin="0,-2,0,0"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Service Title + Optional Connect Action -->
+            <StackPanel Grid.Row="1" HorizontalAlignment="Center" Margin="0,0,0,7">
+                <TextBlock x:Name="ServiceNameText"
+                           Text="Service"
+                           Foreground="#F1F5F9"
+                           FontFamily="Segoe UI Variable Display, Segoe UI, Malgun Gothic"
+                           FontSize="13.5"
+                           FontWeight="Bold"
+                           HorizontalAlignment="Center"/>
+                <Button x:Name="LoginButton"
+                        Content="클릭하여 로그인"
+                        Visibility="Collapsed"
+                        Click="LoginButton_Click"
+                        Margin="0,3,0,0"
+                        Padding="8,2"
+                        FontFamily="Malgun Gothic, Segoe UI"
+                        FontSize="9.5"
+                        Foreground="#FDE68A"
+                        Background="#28F59E0B"
+                        BorderBrush="#55F59E0B"
+                        BorderThickness="1"
+                        Cursor="Hand">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Bd"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="8"
+                                    Padding="{TemplateBinding Padding}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Bd" Property="Background" Value="#44F59E0B"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </StackPanel>
+
+            <!-- Divider -->
+            <Border Grid.Row="2" Height="1" Background="#16FFFFFF" Margin="0,0,0,7"/>
+
+            <!-- Short, Split, Non-Overlapping Details (Weekly & 5h + Reset Times) -->
+            <Grid Grid.Row="3">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="5"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="52"/>
+                    <ColumnDefinition Width="36"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Row 0: Weekly (Outer Ring) -->
+                <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse x:Name="WeeklyDot" Width="7" Height="7" Fill="#4E9AF1" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="주간"
+                               Foreground="#B8C2D1"
+                               FontFamily="Malgun Gothic, Segoe UI"
+                               FontSize="10.5"
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+                <TextBlock x:Name="WeeklyPercentText"
+                           Grid.Row="0" Grid.Column="1"
+                           Text="--"
+                           Foreground="#F1F5F9"
+                           FontFamily="Segoe UI, Malgun Gothic"
+                           FontSize="11"
+                           FontWeight="SemiBold"
+                           HorizontalAlignment="Right"
+                           VerticalAlignment="Center"
+                           Margin="0,0,4,0"/>
+                <TextBlock x:Name="WeeklyResetText"
+                           Grid.Row="0" Grid.Column="2"
+                           Text="--"
+                           Foreground="#8B96A8"
+                           FontFamily="Malgun Gothic, Segoe UI"
+                           FontSize="9.8"
+                           HorizontalAlignment="Right"
+                           VerticalAlignment="Center"
+                           TextTrimming="CharacterEllipsis"/>
+
+                <!-- Row 2: 5-Hour (Inner Ring) -->
+                <StackPanel Grid.Row="2" Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse x:Name="FiveHourDot" Width="7" Height="7" Fill="#7DD3FC" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="5시간"
+                               Foreground="#B8C2D1"
+                               FontFamily="Malgun Gothic, Segoe UI"
+                               FontSize="10.5"
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+                <TextBlock x:Name="FiveHourPercentText"
+                           Grid.Row="2" Grid.Column="1"
+                           Text="--"
+                           Foreground="#F1F5F9"
+                           FontFamily="Segoe UI, Malgun Gothic"
+                           FontSize="11"
+                           FontWeight="SemiBold"
+                           HorizontalAlignment="Right"
+                           VerticalAlignment="Center"
+                           Margin="0,0,4,0"/>
+                <TextBlock x:Name="FiveHourResetText"
+                           Grid.Row="2" Grid.Column="2"
+                           Text="--"
+                           Foreground="#8B96A8"
+                           FontFamily="Malgun Gothic, Segoe UI"
+                           FontSize="9.8"
+                           HorizontalAlignment="Right"
+                           VerticalAlignment="Center"
+                           TextTrimming="CharacterEllipsis"/>
+            </Grid>
+        </Grid>
+    </Border>
+</UserControl>

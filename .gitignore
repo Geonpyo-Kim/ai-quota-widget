@@ -1,0 +1,12 @@
+bin/
+obj/
+.vs/
+.vscode/
+.appdata/
+.dotnet/
+.nuget/
+NuGet.Config
+*.user
+*.suo
+*.log
+*.bak*

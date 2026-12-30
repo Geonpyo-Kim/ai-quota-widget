@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>AIUsageWidget</AssemblyName>
+    <RootNamespace>AIUsageWidget</RootNamespace>
+    <Version>0.1.0</Version>
+    <Product>AI Quota Widget</Product>
+    <Description>Lightweight Windows desktop watch-ring widget for tracking remaining AI quotas (Antigravity, Claude, ChatGPT/Codex).</Description>
+    <RepositoryUrl>https://github.com/Geonpyo-Kim/ai-quota-widget</RepositoryUrl>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+</Project>
